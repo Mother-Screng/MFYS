@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: Message For You, Sir!
+## Notes: A notepad for your plans. Pops up at login and logout so you remember what you meant to do next. /mfys
+## Author: Mother_Screng
+## Version: 0.1.0
+## IconTexture: Interface\Icons\INV_Misc_Note_01
+## X-License: GPL-3.0-or-later
+## SavedVariables: MFYS_DB
+
+Core.lua
+UI.lua
+Options.lua
