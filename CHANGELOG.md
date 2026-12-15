@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.1
+
+- Both pages now always open at full size, even when empty. The grey "(empty - click to write)" line is gone.
+- New CurseForge summary and description.
+
 ## v0.1.0
 
 First release.

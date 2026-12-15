@@ -1,4 +1,4 @@
-# In-game test checklist (v0.1.0)
+# In-game test checklist (v0.2.1)
 
 Turn on Lua errors first: `/console scriptErrors 1`. If anything errors, copy the whole error text back.
 

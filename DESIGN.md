@@ -1,4 +1,4 @@
-# Message For You, Sir! — Design (v0.1.0)
+# Message For You, Sir! — Design (v0.2.1)
 
 A notepad for World of Warcraft: Forever that helps players remember what they planned to do next. Every decision below was agreed during design; "why" notes are kept where the reason isn't obvious.
 

@@ -77,7 +77,7 @@ end
 function ns.GetVersion()
     local get = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
     local v = get and get(ADDON_NAME, "Version")
-    return v or "0.1.0"
+    return v or "0.2.1"
 end
 
 -- Clean up typed or pasted text so it is safe plain text.
