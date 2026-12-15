@@ -11,5 +11,3 @@ read_globals = {
     "CreateFrame", "C_Timer", "UIParent", "UISpecialFrames", "tinsert", "GameTooltip",
     "ChatFontNormal", "Settings", "InterfaceOptions_AddCategory", "_G",
 }
-
-exclude_files = { "tests/" }
