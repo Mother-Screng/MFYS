@@ -58,7 +58,7 @@ A notepad for World of Warcraft: Forever that helps players remember what they p
 
 - **Login:** real logins only (not `/reload`, not loading screens). Waits 1.5 s; if you're in combat, waits until combat ends. Never takes the keyboard.
 - **Log Out and Exit Game** (same setting): shows next to Blizzard's 20-second countdown. The addon cannot pause or cancel that timer (`CancelLogout` is protected). If the window would overlap the dialog it moves below it for that pop-up only, so Cancel and Exit Now stay clickable. If you cancel, the window stays open.
-- Automatic pop-ups always show the character you're playing; an empty section collapses to a "click to write" line. If both pages are empty, both are shown as a prompt to write.
+- Automatic pop-ups always show the character you're playing. Both pages always open at full size, even when empty: a blank page is an invitation to write.
 - **Combat start:** the typing session is saved as an undo step, the keyboard is released, the window closes. It does not reopen afterwards.
 
 ## Settings (per character)

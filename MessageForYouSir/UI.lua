@@ -101,18 +101,11 @@ function ns.Layout()
     local w, h = frame:GetWidth(), frame:GetHeight()
     local innerW = w - PAD_L - PAD_R
     local cS, aS = slots.char, slots.account
-    local cOpen, aOpen = not cS.collapsed, not aS.collapsed
+    -- Both pages always get half the space each, empty or not: a blank page is an invitation.
     local avail = h - TOP_H - BOTTOM_H - 2 * HEADER_H - 3 * GAP
-    if avail < 40 then avail = 40 end
-    local ch, ah = 0, 0
-    if cOpen and aOpen then
-        ch = math.floor(avail / 2)
-        ah = avail - ch
-    elseif cOpen then
-        ch = avail
-    elseif aOpen then
-        ah = avail
-    end
+    if avail < 80 then avail = 80 end
+    local ch = math.floor(avail / 2)
+    local ah = avail - ch
 
     local y = TOP_H
     local function place(s, sh)
@@ -120,18 +113,11 @@ function ns.Layout()
         s.header:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD_L, -y)
         s.header:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -PAD_L, -y)
         y = y + HEADER_H + GAP
-        if sh > 0 then
-            s.scroll:ClearAllPoints()
-            s.scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD_L, -y)
-            s.scroll:SetSize(innerW, sh)
-            s.edit:SetWidth(innerW)
-            s.scroll:Show()
-            s.hint:Hide()
-            y = y + sh + GAP
-        else
-            s.scroll:Hide()
-            s.hint:Show()
-        end
+        s.scroll:ClearAllPoints()
+        s.scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD_L, -y)
+        s.scroll:SetSize(innerW, sh)
+        s.edit:SetWidth(innerW)
+        y = y + sh + GAP
     end
     place(cS, ch)
     place(aS, ah)
@@ -197,7 +183,6 @@ function ns.SetViewKey(key)
     CommitSlot(s)
     ns.viewKey = key
     s.pageKey = key
-    s.collapsed = false
     SlotLoad(s)
     RefreshDropdown()
     ns.Layout()
@@ -243,19 +228,7 @@ local function CreateHeader(s, labelText)
     s.label = h:CreateFontString(nil, "ARTWORK", "GameFontNormal")
     s.label:SetPoint("LEFT", h, "LEFT", 0, 0)
     s.label:SetText(labelText)
-
-    local hint = CreateFrame("Button", nil, h)
-    hint:SetSize(170, HEADER_H)
-    local fs = hint:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
-    fs:SetPoint("LEFT", hint, "LEFT", 0, 0)
-    fs:SetText("(empty - click to write)")
-    hint:SetScript("OnClick", function()
-        s.collapsed = false
-        ns.Layout()
-        s.edit:SetFocus()
-    end)
-    hint:Hide()
-    s.header, s.hint = h, hint
+    s.header = h
 end
 
 local function CreatePage(s)
@@ -295,7 +268,7 @@ local function CreatePage(s)
     end)
     edit:SetScript("OnTabPressed", function()
         local other = (s == slots.char) and slots.account or slots.char
-        if not other.collapsed then other.edit:SetFocus() end
+        other.edit:SetFocus()
     end)
     edit:SetScript("OnTextChanged", function(self, userInput)
         if s.loading or not userInput then return end
@@ -386,13 +359,11 @@ function ns.CreateUI()
     CreateHeader(slots.char, "Character:")
     charDropdown, dropdownKind = CreateCharDropdown(slots.char.header)
     charDropdown:SetPoint("LEFT", slots.char.label, "RIGHT", 8, 0)
-    slots.char.hint:SetPoint("LEFT", charDropdown, "RIGHT", 10, 0)
     CreatePage(slots.char)
 
     -- Account section
     slots.account = { pageKey = ACCOUNT }
     CreateHeader(slots.account, "Account (shared by all your characters)")
-    slots.account.hint:SetPoint("LEFT", slots.account.label, "RIGHT", 10, 0)
     CreatePage(slots.account)
 
     -- Bottom bar
@@ -423,7 +394,6 @@ function ns.CreateUI()
     frame:SetScript("OnHide", function()
         for _, s in pairs(slots) do s.edit:ClearFocus() end
         ns.CommitSessions()
-        slots.char.collapsed, slots.account.collapsed = false, false
         if movedForDialog then ns.ApplyWindow() end
         ns.UpdateUndoButton()
     end)
@@ -464,15 +434,6 @@ function ns.ShowPage(mode)
         SlotLoad(slots.char)
         SlotLoad(slots.account)
         ns.ApplyWindow()
-        slots.char.collapsed, slots.account.collapsed = false, false
-    end
-
-    if mode ~= "manual" then
-        local cEmpty = ns.IsBlank(ns.GetText(ns.viewKey))
-        local aEmpty = ns.IsBlank(ns.GetText(ACCOUNT))
-        if not (cEmpty and aEmpty) then -- if both are empty, show both: it's a prompt to write something
-            slots.char.collapsed, slots.account.collapsed = cEmpty, aEmpty
-        end
     end
 
     RefreshDropdown()
